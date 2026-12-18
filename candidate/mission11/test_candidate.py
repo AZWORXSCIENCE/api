@@ -61,4 +61,22 @@ class Tests(unittest.TestCase):
             self.assertEqual(sent[0]["status"],200)
             self.assertEqual(json.loads(sent[1]["body"]),{"ready":True,"version":"0.1.0"})
         asyncio.run(smoke());self.assertEqual(self.req(self.q()),self.req(self.q()))
+    def test_deadline_after_producer_completes(self):
+        original=self.p.graph.query
+        def late(*args):
+            result=original(*args);time.sleep(.04);return result
+        with patch.object(self.p.graph,"query",side_effect=late):
+            s,h,b=self.req(self.q(),deadline=time.monotonic()+.02)
+        self.assertEqual((s,b),(408,{"error":"DEADLINE"}))
+    def test_inprocess_disconnect_and_no_socket(self):
+        async def disconnect():
+            sent=[]
+            async def receive():return {"type":"http.disconnect"}
+            async def send(event):sent.append(event)
+            await app(self.p)({"type":"http","method":"GET","raw_path":b"/v0.1/health","query_string":b"","headers":[]},receive,send)
+            self.assertEqual(sent,[])
+        asyncio.run(disconnect())
+        with patch("socket.socket",side_effect=AssertionError("network not allowed")):
+            self.assertEqual(self.req(self.q())[0],200)
+            self.assertEqual(self.req("/v0.1/agents/run-records/https://unknown")[0],404)
 if __name__=="__main__":unittest.main()
