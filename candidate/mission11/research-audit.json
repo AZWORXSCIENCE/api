@@ -1,0 +1,32 @@
+{
+  "mission": 11,
+  "lane": "api",
+  "archive_sha256": "ea91b8f8b6cdf544ea27c39b522913baabdf43be87cbcb0e6328feb8e8fce2d9",
+  "root_files": 9,
+  "checksums": {
+    "RESEARCH_REPORT.md": true,
+    "REUSE_MATRIX.json": true,
+    "CONTRACT_PROPOSAL.json": true,
+    "ACCEPTANCE_CASES.json": true,
+    "RISK_REGISTER.md": true,
+    "SOURCE_REGISTRY.json": true,
+    "REFERENCES.bib": true,
+    "IMPLEMENTATION_HANDOFF.md": true
+  },
+  "strict_json": true,
+  "bibliography_key_parity": true,
+  "source_registry_count": 37,
+  "proposed_schema_syntax_checks": 3,
+  "local_test_methods_passed": 16,
+  "local_test_failures": 0,
+  "formal_acceptance_status": "PARTIAL",
+  "outstanding": [
+    "independent complete acceptance evidence",
+    "bounded pilot security review",
+    "CI and exact merge verification",
+    "full OpenAPI specification validation"
+  ],
+  "scientific_review": "PENDING",
+  "rights_review": "DEFERRED",
+  "license": "NOASSERTION"
+}
